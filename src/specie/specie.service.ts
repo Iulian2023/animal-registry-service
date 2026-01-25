@@ -4,7 +4,7 @@ import { Repository } from 'typeorm';
 import { CreateSpecieDto } from './dto/create-specie.dto';
 import { UpdateSpecieDto } from './dto/update-specie.dto';
 import { Specie } from './entities/specie.entity';
-import { HttpException } from '@nestjs/common';
+import { RpcException } from '@nestjs/microservices';
 
 @Injectable()
 export class SpecieService {
@@ -15,10 +15,19 @@ export class SpecieService {
 
   async create(createSpecieDto: CreateSpecieDto): Promise<Specie> {
     try {
+      console.log(
+        '[SpecieService.create] payload:',
+        JSON.stringify(createSpecieDto),
+      );
       const specie = this.specieRepository.create(createSpecieDto);
-      return this.specieRepository.save(specie);
+      const saved = await this.specieRepository.save(specie);
+      console.log('[SpecieService.create] saved id:', saved?.id);
+      return saved;
     } catch {
-      throw new HttpException('Failed to create specie', 500);
+      throw new RpcException({
+        status: 404,
+        message: 'Failed to create specie',
+      });
     }
   }
 
@@ -29,27 +38,39 @@ export class SpecieService {
   async findOne(id: string): Promise<Specie> {
     const specie = await this.specieRepository.findOneBy({ id });
     if (!specie) {
-      throw new HttpException('Specie not found', 404);
+      throw new RpcException({ status: 404, message: 'Specie not found' });
     }
     return specie;
   }
 
-  async update(id: string, updateSpecieDto: UpdateSpecieDto): Promise<void> {
+  async update(id: string, updateSpecieDto: UpdateSpecieDto): Promise<Specie> {
     try {
       await this.specieRepository.update(id, updateSpecieDto);
+      const updated = await this.specieRepository.findOneBy({ id });
+      if (!updated) {
+        throw new RpcException({ status: 404, message: 'Specie not found' });
+      }
+      return updated;
     } catch {
-      throw new HttpException('Failed to update specie', 500);
+      throw new RpcException({
+        status: 404,
+        message: 'Failed to update specie',
+      });
     }
   }
 
-  async remove(id: string): Promise<void> {
+  async remove(id: string): Promise<{ deleted: boolean }> {
     try {
       const result = await this.specieRepository.delete(id);
       if (result.affected === 0) {
-        throw new HttpException('Specie not found', 404);
+        throw new RpcException({ status: 404, message: 'Specie not found' });
       }
+      return { deleted: true };
     } catch {
-      throw new HttpException('Failed to delete specie', 500);
+      throw new RpcException({
+        status: 404,
+        message: 'Failed to delete specie',
+      });
     }
   }
 }
