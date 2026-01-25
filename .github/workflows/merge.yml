@@ -37,7 +37,9 @@ jobs:
         run: npx prettier --check "src/**/*.ts"
 
       - name: Merge develop into main
-        if: github.event.inputs.confirm-merge == 'yes'
+        if: |
+          github.event.inputs.confirm_merge == 'yes' && 
+          github.actor == 'USERUL_TAU_GITHUB'
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
