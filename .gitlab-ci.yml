@@ -1,0 +1,46 @@
+name: Manual merge Develop to Main
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm-merge:
+        description: 'Type "merge" to confirm merging develop into main'
+        required: true
+        default: 'no'
+
+jobs:
+  lint-and-merge:
+    runs-on: ubuntu-latest
+    # we assure that we have permission to merge
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Fetch all history for all branches
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Syntax Check (Lint)
+        run: npm run lint
+
+      - name: Check Formatting (Prettier)
+        run: npx prettier --check "src/**/*.ts"
+
+      - name: Merge develop into main
+        if: github.event.inputs.confirm-merge == 'yes'
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout main
+          git merge origin/develop --no-ff -m "Manual merge of develop into main"
+          git push origin main
