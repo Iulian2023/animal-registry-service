@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_merge:
-        description: "Type \"yes\" to confirm merging develop into main"
+        description: "Type 'yes' to confirm merging develop into main"
         required: true
         default: "no"
       release_type:
@@ -48,19 +48,25 @@ jobs:
 
       - name: Version Bump and Merge
         if: |
-          github.event.inputs.confirm_merge == "yes" && 
-          github.actor == "Iulian2023"
+          github.event.inputs.confirm_merge == 'yes' && 
+          github.actor == 'Iulian2023'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          
+          git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git
+
           # 1. Bump version on develop
           npm version ${{ github.event.inputs.release_type }} -m "chore(release): %s"
           git push origin develop --follow-tags
 
-          # 2. Update Main
+          # 2. Prepare Main
+          git fetch origin main
           git checkout main
           git pull origin main
 
-          # 3. Merge develop into main
+          # 3. Merge and Push
           git merge develop --no-ff -m "Manual merge of develop into main"
           git push origin main
