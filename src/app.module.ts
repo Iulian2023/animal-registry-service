@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { SpecieModule } from './specie/specie.module';
+import { AnimalModule } from './animal/animal.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { SpecieModule } from './specie/specie.module';
       inject: [ConfigService],
     }),
     SpecieModule,
+    AnimalModule,
   ],
   controllers: [],
   providers: [],

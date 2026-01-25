@@ -15,13 +15,9 @@ export class SpecieService {
 
   async create(createSpecieDto: CreateSpecieDto): Promise<Specie> {
     try {
-      console.log(
-        '[SpecieService.create] payload:',
-        JSON.stringify(createSpecieDto),
-      );
       const specie = this.specieRepository.create(createSpecieDto);
       const saved = await this.specieRepository.save(specie);
-      console.log('[SpecieService.create] saved id:', saved?.id);
+
       return saved;
     } catch {
       throw new RpcException({
