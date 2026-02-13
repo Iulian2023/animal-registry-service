@@ -12,16 +12,16 @@ export class CreateAnimalDto {
   @IsString()
   @Length(1, 50)
   @IsNotEmpty()
-  animalCode: string;
+  animalCode!: string;
 
   @IsString()
   @Length(1, 100)
   @IsNotEmpty()
-  name: string;
+  name!: string;
 
   @IsUUID()
   @IsNotEmpty()
-  specieId: string;
+  specieId!: string;
 
   @IsOptional()
   @IsUUID()

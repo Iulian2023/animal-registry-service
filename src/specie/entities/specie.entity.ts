@@ -10,34 +10,34 @@ import {
 @Entity('SPECIE')
 export class Specie {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id?: string;
 
   @Index({ unique: true })
   @Column({ type: 'varchar', length: 50, unique: true })
-  specieCode: string;
+  specieCode?: string;
 
   @Index()
   @Column({ type: 'varchar', length: 100 })
-  name: string;
+  name?: string;
 
   @Column({ type: 'varchar', length: 100 })
-  classification: string;
+  classification?: string;
 
   @Column({ type: 'varchar', length: 255, nullable: true })
-  scientificName: string;
+  scientificName?: string;
 
   @Column({ type: 'text', nullable: true })
-  description: string;
+  description?: string;
 
   @Column({ type: 'boolean', default: false })
-  IsSynchronized: boolean;
+  IsSynchronized?: boolean;
 
   @Column({ type: 'timestamptz', nullable: true })
-  synchronizedAt: Date;
+  synchronizedAt?: Date;
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt?: Date;
 
   @UpdateDateColumn()
-  updatedAt: Date;
+  updatedAt?: Date;
 }
