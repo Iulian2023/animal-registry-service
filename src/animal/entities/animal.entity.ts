@@ -13,31 +13,31 @@ import { Specie } from '../../specie/entities/specie.entity';
 @Entity('ANIMAL')
 export class Animal {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Index({ unique: true })
   @Column({ type: 'varchar', length: 50, unique: true })
-  animalCode: string;
+  animalCode!: string;
 
   @Index()
   @Column({ type: 'varchar', length: 100 })
-  name: string;
+  name!: string;
 
   @ManyToOne(() => Specie)
   @JoinColumn({ name: 'specieId' })
-  specie: Specie;
+  specie!: Specie;
 
   @Column({ type: 'uuid' })
-  specieId: string;
+  specieId!: string;
 
   @Column({ type: 'uuid', nullable: true })
-  enclosure_id: string;
+  enclosureId?: string;
 
   @Column({ type: 'varchar', length: 255, nullable: true })
-  enclosureName: string;
+  enclosureName?: string;
 
   @Column({ type: 'timestamptz', nullable: true })
-  birthDate: Date;
+  birthDate?: Date;
 
   @Column({
     type: 'enum',
@@ -45,20 +45,20 @@ export class Animal {
     nullable: true,
     default: 'Unknown',
   })
-  gender: string;
+  gender?: string;
 
   @Column({ type: 'text', nullable: true })
-  description: string;
+  description?: string;
 
   @Column({ type: 'boolean', default: false })
-  IsSynchronized: boolean;
+  IsSynchronized?: boolean;
 
   @Column({ type: 'timestamptz', nullable: true })
-  synchronizedAt: Date;
+  synchronizedAt?: Date;
 
   @CreateDateColumn({ type: 'timestamptz' })
-  createdAt: Date;
+  createdAt?: Date;
 
   @UpdateDateColumn({ type: 'timestamptz' })
-  updatedAt: Date;
+  updatedAt?: Date;
 }

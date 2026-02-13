@@ -4,5 +4,5 @@ import { IsUUID } from 'class-validator';
 
 export class UpdateAnimalDto extends PartialType(CreateAnimalDto) {
   @IsUUID()
-  id: string;
+  id!: string;
 }
